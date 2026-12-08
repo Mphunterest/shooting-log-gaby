@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>10米气步枪训练 · 评课记录表</title>
   <style>
     :root {
@@ -19,11 +19,12 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 32px 20px 64px;
+      padding: 28px 20px 64px;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
     .container {
       max-width: 1080px;
@@ -43,7 +44,7 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
     .title-group h1 {
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       font-size: 22px;
       font-weight: 700;
       letter-spacing: 0.3px;
@@ -63,6 +64,7 @@
     .actions {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
     }
     .btn {
       appearance: none;
@@ -84,6 +86,7 @@
     }
     .btn-primary:hover { background: #1d4ed8; }
 
+    /* Desktop Table View */
     .table-wrap {
       background: var(--card);
       border: 1px solid var(--border);
@@ -156,7 +159,7 @@
     tbody tr:hover .review-cell {
       border-left-color: var(--accent);
     }
-    .review-cell strong {
+    .review-cell strong, .card-review strong {
       color: #0f172a;
       background: linear-gradient(transparent 62%, #fef08a 62%);
       padding: 0 2px;
@@ -177,6 +180,7 @@
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid #dbeafe;
+      white-space: nowrap;
     }
     .store-badge.zhangjiang {
       background: #ecfdf5;
@@ -199,6 +203,121 @@
       border-left-color: #f1f5f9;
     }
 
+    /* Mobile Card View (hidden on desktop) */
+    .cards-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .record-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .card-time-left {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .card-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .card-date {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-slot {
+      font-size: 13px;
+      color: var(--subtext);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-review {
+      font-size: 16px;
+      line-height: 1.75;
+      color: #111827;
+      background: var(--highlight-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-updated {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .card-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-coach {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Responsive Breakpoint for Mobile */
+    @media (max-width: 720px) {
+      body {
+        padding: 14px 12px 44px;
+      }
+      .header {
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      .title-group h1 {
+        font-size: 19px;
+      }
+      .meta-tags {
+        gap: 6px;
+        font-size: 12px;
+      }
+      .actions {
+        width: 100%;
+      }
+      .actions .btn {
+        flex: 1;
+        text-align: center;
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      .table-wrap {
+        display: none;
+      }
+      .cards-wrap {
+        display: flex;
+      }
+      .form-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
     /* Modal for adding new row */
     .modal-mask {
       display: none;
@@ -216,6 +335,8 @@
       border-radius: 14px;
       width: 100%;
       max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 22px 24px;
       box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
     }
@@ -226,8 +347,8 @@
     .form-field input, .form-field select, .form-field textarea {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 14px;
+      padding: 9px 10px;
+      font-size: 15px;
       font-family: inherit;
     }
     .form-field textarea { min-height: 96px; resize: vertical; }
@@ -235,8 +356,9 @@
 
     @media print {
       body { background: #fff; padding: 0; }
-      .actions { display: none; }
-      .header, .table-wrap { box-shadow: none; }
+      .actions, .cards-wrap { display: none !important; }
+      .table-wrap { display: block !important; box-shadow: none; }
+      .header { box-shadow: none; }
     }
   </style>
 </head>
@@ -248,7 +370,7 @@
         <div class="meta-tags">
           <span class="meta-tag">项目：10米气步枪</span>
           <span class="meta-tag">课程：10米气步枪训练</span>
-          <span class="meta-tag">适用门店：森兰店 / 张江店 / 虹口实弹</span>
+          <span class="meta-tag">门店：森兰店 / 张江店 / 虹口实弹</span>
         </div>
       </div>
       <div class="actions">
@@ -257,6 +379,7 @@
       </div>
     </div>
 
+    <!-- Desktop Table -->
     <div class="table-wrap">
       <table>
         <thead>
@@ -271,6 +394,9 @@
         <tbody id="tableBody"></tbody>
       </table>
     </div>
+
+    <!-- Mobile Cards -->
+    <div class="cards-wrap" id="cardsWrap"></div>
   </div>
 
   <div class="modal-mask" id="modalMask">
@@ -399,6 +525,8 @@
 
     function render() {
       const records = loadRecords();
+
+      // Render Desktop Table
       const tbody = document.getElementById("tableBody");
       const rowsHtml = records.map((r, i) => `
         <tr>
@@ -430,6 +558,28 @@
         `;
       }
       tbody.innerHTML = rowsHtml + blanksHtml;
+
+      // Render Mobile Cards
+      const cardsWrap = document.getElementById("cardsWrap");
+      cardsWrap.innerHTML = records.map((r, i) => `
+        <article class="record-card">
+          <div class="card-top">
+            <div class="card-time-left">
+              <span class="card-num">#${i + 1}</span>
+              <span class="card-date">${r.date}</span>
+              <span class="card-slot">${r.slot}</span>
+            </div>
+            <span class="store-badge ${storeClass(r.store)}">${r.store}</span>
+          </div>
+          <div class="card-review">${r.review}</div>
+          <div class="card-bottom">
+            <span class="card-updated">更新 ${r.updated}</span>
+            <div class="card-meta-right">
+              <span class="card-coach">教练：${r.coach}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
     }
 
     function openModal() {

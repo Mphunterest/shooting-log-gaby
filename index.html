@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10米气步枪训练 · 评课记录表</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2329;
+      --subtext: #5f6672;
+      --muted: #98a0ad;
+      --border: #e5e8ee;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --highlight-bg: #fffdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .title-group h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--subtext);
+    }
+    .meta-tag {
+      background: #f1f4f9;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    thead th {
+      background: #f8fafc;
+      color: var(--subtext);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    thead th.center { text-align: center; }
+    tbody td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafcff; }
+
+    .col-index { width: 54px; text-align: center; color: var(--muted); font-weight: 600; font-size: 13px; }
+    .col-time { width: 142px; text-align: center; }
+    .col-review { width: auto; }
+    .col-coach { width: 96px; text-align: center; }
+    .col-store { width: 112px; text-align: center; }
+
+    .time-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      line-height: 1.35;
+    }
+    .time-date {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .time-slot {
+      font-size: 13px;
+      color: var(--subtext);
+      font-variant-numeric: tabular-nums;
+    }
+    .time-updated {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .review-cell {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #111827;
+      background: var(--highlight-bg);
+      border-left: 3px solid #e2e8f0;
+      padding: 16px 18px;
+    }
+    tbody tr:hover .review-cell {
+      border-left-color: var(--accent);
+    }
+    .review-cell strong {
+      color: #0f172a;
+      background: linear-gradient(transparent 62%, #fef08a 62%);
+      padding: 0 2px;
+      font-weight: 600;
+    }
+
+    .coach-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .store-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #dbeafe;
+    }
+    .store-badge.zhangjiang {
+      background: #ecfdf5;
+      color: #059669;
+      border-color: #d1fae5;
+    }
+    .store-badge.hongkou {
+      background: #fef2f2;
+      color: #dc2626;
+      border-color: #fee2e2;
+    }
+
+    .blank-row td {
+      height: 62px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+    .blank-row .review-cell {
+      background: #fff;
+      border-left-color: #f1f5f9;
+    }
+
+    /* Modal for adding new row */
+    .modal-mask {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-mask.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 480px;
+      padding: 22px 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+    .modal h2 { margin: 0 0 16px; font-size: 18px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-field label { font-size: 12.5px; color: var(--subtext); font-weight: 500; }
+    .form-field input, .form-field select, .form-field textarea {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .form-field textarea { min-height: 96px; resize: vertical; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .actions { display: none; }
+      .header, .table-wrap { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title-group">
+        <h1>10米气步枪训练 · 评课记录表</h1>
+        <div class="meta-tags">
+          <span class="meta-tag">项目：10米气步枪</span>
+          <span class="meta-tag">课程：10米气步枪训练</span>
+          <span class="meta-tag">适用门店：森兰店 / 张江店 / 虹口实弹</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="openModal()">＋ 新增记录</button>
+        <button class="btn" onclick="window.print()">打印 / 导出 PDF</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-index center">序号</th>
+            <th class="col-time center">时间</th>
+            <th class="col-review">评课内容</th>
+            <th class="col-coach center">评课教练</th>
+            <th class="col-store center">门店</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="modalMask">
+    <div class="modal">
+      <h2>新增训练评课记录</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>上课日期</label>
+          <input id="fDate" placeholder="如 2026.12.08" />
+        </div>
+        <div class="form-field">
+          <label>上课时间</label>
+          <input id="fSlot" placeholder="如 17:00-19:00" />
+        </div>
+        <div class="form-field">
+          <label>更新时间（辅助信息）</label>
+          <input id="fUpdated" placeholder="如 12/08 20:30" />
+        </div>
+        <div class="form-field">
+          <label>评课教练</label>
+          <input id="fCoach" placeholder="如 张淼 / 兰丹妮" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label>门店</label>
+        <select id="fStore">
+          <option value="森兰店">森兰店</option>
+          <option value="张江店">张江店</option>
+          <option value="虹口实弹">虹口实弹</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>评课内容</label>
+        <textarea id="fReview" placeholder="输入教练评课全文..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal()">取消</button>
+        <button class="btn btn-primary" onclick="saveRecord()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "air_rifle_10m_training_log_v1";
+    const DEFAULT_RECORDS = [
+      {
+        date: "2026.11.16",
+        slot: "17:00-19:00",
+        updated: "11/19 13:10",
+        review: "注意<strong>动作重心一致</strong>，打<strong>密度要求，2.6厘米达标</strong>，不打环球，重点做到<strong>动作一致</strong>，密度才能打到最小",
+        coach: "兰丹妮",
+        store: "森兰店"
+      },
+      {
+        date: "2026.11.18",
+        slot: "19:00-21:00",
+        updated: "11/20 10:43",
+        review: "最近以<strong>打密度要求</strong>为主，<strong>2.6厘米达标</strong>。可以不计较结果，目的就是把<strong>动作做一致</strong>，瞄准，稳定性和击发时机的把握好，这个时候就必须做到<strong>不是一个感觉就不击发</strong>。",
+        coach: "张淼",
+        store: "森兰店"
+      },
+      {
+        date: "2026.11.20",
+        slot: "17:00-19:00",
+        updated: "11/20 21:27",
+        review: "训练态度非常好，主要打<strong>密度训练</strong>，还是存在<strong>重心偏高</strong>的问题，个别远弹都是这样造成的，整体密度完成的还可以",
+        coach: "兰丹妮",
+        store: "森兰店"
+      },
+      {
+        date: "2026.11.22",
+        slot: "10:00-12:00",
+        updated: "11/22 21:19",
+        review: "<strong>60发607.1环破纪录</strong>，打这个成绩是很轻松的，现阶段还是要<strong>多打密度</strong>，不急于在意结果，<strong>重心要放在动作上</strong>",
+        coach: "兰丹妮",
+        store: "森兰店"
+      },
+      {
+        date: "2026.11.23",
+        slot: "17:00-19:00",
+        updated: "11/26 14:47",
+        review: "密度体会仍旧是抓好<strong>动作重心落点一致</strong>，真正从思想上提高对自身的要求，从而严格把关，做好动作。",
+        coach: "张淼",
+        store: "森兰店"
+      },
+      {
+        date: "2026.11.25",
+        slot: "17:00-19:00",
+        updated: "11/26 15:41",
+        review: "<strong>预压板机问题</strong>仍存在，要求<strong>一道火一步到位，二道火持续加压不复压</strong>。",
+        coach: "张淼",
+        store: "森兰店"
+      },
+      {
+        date: "2026.12.02",
+        slot: "17:00-19:00",
+        updated: "12/02 20:20",
+        review: "打<strong>白靶密度</strong>为主，没有瞄准目标的和参照物的时候，就必须把<strong>动作内感做一致</strong>，<strong>重心落点核心收住</strong>，身体真正稳下来再击发。要完全把注意力回收到<strong>动作完成的质量</strong>上。<strong>白靶密度达标三厘米</strong>",
+        coach: "张淼",
+        store: "森兰店"
+      },
+      {
+        date: "2026.12.04",
+        slot: "17:00-19:00",
+        updated: "12/04 20:20",
+        review: "继续打<strong>白靶密度</strong>，体会<strong>核心收紧</strong>，做到<strong>重心一致</strong>才能使密度范围缩小。要耐得住性子认认真真的去体会。",
+        coach: "张淼",
+        store: "森兰店"
+      }
+    ];
+
+    function loadRecords() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : DEFAULT_RECORDS.slice();
+      } catch {
+        return DEFAULT_RECORDS.slice();
+      }
+    }
+
+    function storeClass(store) {
+      if (store === "张江店") return "zhangjiang";
+      if (store === "虹口实弹") return "hongkou";
+      return "";
+    }
+
+    function render() {
+      const records = loadRecords();
+      const tbody = document.getElementById("tableBody");
+      const rowsHtml = records.map((r, i) => `
+        <tr>
+          <td class="col-index">${i + 1}</td>
+          <td class="col-time">
+            <div class="time-stack">
+              <span class="time-date">${r.date}</span>
+              <span class="time-slot">${r.slot}</span>
+              <span class="time-updated">更新 ${r.updated}</span>
+            </div>
+          </td>
+          <td class="col-review review-cell">${r.review}</td>
+          <td class="col-coach"><span class="coach-name">${r.coach}</span></td>
+          <td class="col-store"><span class="store-badge ${storeClass(r.store)}">${r.store}</span></td>
+        </tr>
+      `).join("");
+
+      const blankCount = 5;
+      let blanksHtml = "";
+      for (let j = 1; j <= blankCount; j++) {
+        blanksHtml += `
+          <tr class="blank-row">
+            <td class="col-index">${records.length + j}</td>
+            <td class="col-time"></td>
+            <td class="col-review review-cell"></td>
+            <td class="col-coach"></td>
+            <td class="col-store"></td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = rowsHtml + blanksHtml;
+    }
+
+    function openModal() {
+      document.getElementById("modalMask").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("modalMask").classList.remove("open");
+    }
+    function saveRecord() {
+      const date = document.getElementById("fDate").value.trim();
+      const slot = document.getElementById("fSlot").value.trim();
+      const updated = document.getElementById("fUpdated").value.trim();
+      const coach = document.getElementById("fCoach").value.trim();
+      const store = document.getElementById("fStore").value;
+      const review = document.getElementById("fReview").value.trim();
+      if (!date || !review) {
+        alert("请至少填写上课日期和评课内容");
+        return;
+      }
+      const records = loadRecords();
+      records.push({ date, slot, updated, review, coach, store });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      closeModal();
+      ["fDate", "fSlot", "fUpdated", "fCoach", "fReview"].forEach(id => document.getElementById(id).value = "");
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
